@@ -73,13 +73,13 @@ export default function App() {
         )}
 
         <aside className="details-sidebar" aria-label="Карточка выбранного компонента">
-          <ComponentCard component={desktopComponent} onClose={() => setSelectedId('closed')}/>
+          <ComponentCard component={desktopComponent} imageSrc={photoFrames[0].src} onClose={() => setSelectedId('closed')}/>
         </aside>
       </main>
 
       <footer className="footer-bar"><div className="footer-project"><Icon name="info" size={18}/><span>Учебный проект</span></div><span className="footer-separator"/><span>Измерение индуктивности и ёмкости</span><span className="footer-separator"/><span className="footer-method">Метод: LUT</span><span className="footer-credit">ИНТЕРАКТИВНАЯ ПРЕЗЕНТАЦИЯ <span className="live-dot"/></span></footer>
 
-      {selectedComponent && <div className="mobile-card-layer" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setSelectedId(null); }}><div className="mobile-card-sheet" role="dialog" aria-modal="true" aria-label={selectedComponent.name}><span className="sheet-grabber"/><ComponentCard component={selectedComponent} onClose={() => setSelectedId(null)} compact/></div></div>}
+      {selectedComponent && <div className="mobile-card-layer" role="presentation" onClick={(event) => { if (event.target === event.currentTarget) setSelectedId(null); }}><div className="mobile-card-sheet" role="dialog" aria-modal="true" aria-label={selectedComponent.name}><span className="sheet-grabber"/><ComponentCard component={selectedComponent} imageSrc={photoFrames[0].src} onClose={() => setSelectedId(null)} compact/></div></div>}
     </div>
   );
 }

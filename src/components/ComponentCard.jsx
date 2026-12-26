@@ -1,6 +1,6 @@
 import Icon from './Icons.jsx';
 
-export default function ComponentCard({ component, onClose, compact = false }) {
+export default function ComponentCard({ component, onClose, compact = false, imageSrc }) {
   if (!component) return null;
   const imagePositionY = Math.max(0, Math.min(100,
     ((component.y / 100 * (4 / 3) - 0.2083) / 0.9167) * 100,
@@ -13,7 +13,7 @@ export default function ComponentCard({ component, onClose, compact = false }) {
         <button type="button" className="icon-button card-close" onClick={onClose} aria-label="Закрыть карточку"><Icon name="close" /></button>
       </div>
       <div className="component-image-wrap">
-        <img src="/lcr-board-front-cutout.png" alt={`Фрагмент фотографии платы: ${component.name}`} style={{ objectPosition: `50% ${imagePositionY}%` }} />
+        <img src={imageSrc} alt={`Фрагмент фотографии платы: ${component.name}`} style={{ objectPosition: `50% ${imagePositionY}%` }} />
         <span className="component-focus" style={{ left: `${component.x}%` }} aria-hidden="true"><i /></span>
         <span className="image-caption"><span className="live-dot" /> ФОТО ПЛАТЫ · ФРАГМЕНТ</span>
       </div>
